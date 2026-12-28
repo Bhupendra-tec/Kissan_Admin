@@ -1,0 +1,99 @@
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- KISAN BRAND -->
+    <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+            <h2>KISSAN</h2>
+            <span>ADMINISTRATION</span>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <nav class="navigation" aria-label="Main navigation">
+
+        <a href="{{ url_for('dashboard.index') }}"
+           class="nav-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+            <span>⌂</span>
+            Overview
+        </a>
+
+        <a href="{{ url_for('kyc.index') }}"
+           class="nav-link {% if request.endpoint == 'kyc.index' and not request.args.get('status') %}active{% endif %}">
+            <span>▣</span>
+            KYC Applications
+            <span class="nav-count" id="pendingNavCount">0</span>
+        </a>
+
+        <a href="{{ url_for('kyc.index', status='Pending') }}"
+           class="nav-link {% if request.endpoint == 'kyc.index' and request.args.get('status') == 'Pending' %}active{% endif %}">
+            <span>◷</span>
+            Pending Verification
+        </a>
+
+        <a href="{{ url_for('kyc.index', status='Approved') }}"
+           class="nav-link {% if request.endpoint == 'kyc.index' and request.args.get('status') == 'Approved' %}active{% endif %}">
+            <span>✓</span>
+            Approved Users
+        </a>
+
+        <a href="{{ url_for('kyc.index', status='Rejected') }}"
+           class="nav-link {% if request.endpoint == 'kyc.index' and request.args.get('status') == 'Rejected' %}active{% endif %}">
+            <span>×</span>
+            Rejected Applications
+        </a>
+
+    </nav>
+
+    <!-- MANAGEMENT -->
+    <p class="sidebar-label">MANAGEMENT</p>
+
+    <nav class="navigation" aria-label="Management navigation">
+
+        <!-- USER MANAGEMENT -->
+        <a href="{{ url_for('users.index') }}"
+           class="nav-link {% if request.endpoint == 'users.index' %}active{% endif %}">
+            <span>♙</span>
+            Users
+        </a>
+
+        <!-- FUTURE MODULES -->
+        <a href="#"
+           class="nav-link"
+           title="Coming soon"
+           aria-disabled="true">
+            <span>◷</span>
+            Admin Activity
+        </a>
+
+        <a href="#"
+           class="nav-link"
+           title="Coming soon"
+           aria-disabled="true">
+            <span>⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+            <div class="support-icon">?</div>
+            <strong>Need help?</strong>
+            <p>Contact the KISAN technical team.</p>
+        </div>
+
+        <form action="{{ url_for('auth.logout') }}" method="POST">
+            <button type="submit" class="logout-button">
+                ↪ &nbsp; Log out
+            </button>
+        </form>
+
+    </div>
+
+</aside>

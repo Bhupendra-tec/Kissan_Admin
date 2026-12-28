@@ -1,0 +1,63 @@
+
+<header class="topbar">
+
+    <!-- LEFT SIDE -->
+    <div class="topbar-left">
+
+        <button
+            class="menu-button"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle sidebar"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <div>
+            <h3>KISAN Administration</h3>
+            <p>Manage your agriculture platform</p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="topbar-right">
+
+        <!-- SYSTEM STATUS -->
+        <div class="system-status">
+            <span class="online-dot"></span>
+            System Online
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <button
+            class="notification-button"
+            type="button"
+            aria-label="Notifications"
+            title="Notifications"
+        >
+            ♧
+            <span class="notification-dot"></span>
+        </button>
+
+        <!-- ADMIN PROFILE -->
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                {{ (admin_email or 'A')[0]|upper }}
+            </div>
+
+            <div class="admin-info">
+                <strong>
+                    {{ admin_email or 'Administrator' }}
+                </strong>
+
+                <span>KISAN Administrator</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>

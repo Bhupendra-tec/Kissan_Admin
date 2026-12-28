@@ -1,0 +1,1108 @@
+
+/* =========================================================
+   KISAN ADMIN — KYC MANAGEMENT
+   Compatible with base.html shared layout
+   ========================================================= */
+
+
+/* =========================================================
+   1. KYC THEME VARIABLES
+   ========================================================= */
+
+.page-content {
+    --green: #157a3c;
+    --green-dark: #0b4a22;
+    --green-light: #e7f5ec;
+    --text: #17291e;
+    --muted: #68796f;
+    --border: #e1eae4;
+    --background: #f5f7f5;
+    --white: #fff;
+    --yellow: #f5a623;
+    --red: #df3948;
+}
+
+
+/* =========================================================
+   2. PAGE LAYOUT
+   ========================================================= */
+
+.page-content {
+    padding: 20px 22px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-width: 0;
+}
+
+.page-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.banner-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 25px;
+}
+
+.page-banner h2 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.page-banner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   3. STATISTICS CARDS
+   ========================================================= */
+
+.page-content .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.page-content .stat-card {
+    min-width: 0;
+    padding: 19px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.page-content .stat-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.page-content .stat-icon.green {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.page-content .stat-icon.yellow {
+    color: #b87912;
+    background: #fff5df;
+}
+
+.page-content .stat-icon.red {
+    color: var(--red);
+    background: #fff0f0;
+}
+
+.page-content .stat-icon.blue {
+    color: #3478bd;
+    background: #edf5ff;
+}
+
+.page-content .stat-card h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.page-content .stat-card p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   4. FILTER BAR
+   ========================================================= */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 200px;
+    gap: 9px;
+    padding: 0 12px;
+    height: 40px;
+    background: #fafcfb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.search-box span {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #9aa69e;
+}
+
+.filter-bar select {
+    height: 40px;
+    min-width: 145px;
+    padding: 0 12px;
+    color: var(--text);
+    background: #fafcfb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-bar button {
+    height: 40px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filter-bar .search-button {
+    color: var(--white);
+    background: var(--green);
+}
+
+.filter-bar .search-button:hover {
+    background: var(--green-dark);
+}
+
+.filter-bar .reset-button {
+    color: var(--muted);
+    background: #f0f3f1;
+}
+
+.filter-bar .reset-button:hover {
+    background: #e5ebe7;
+}
+
+
+/* =========================================================
+   5. KYC WORKSPACE
+   ========================================================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+    align-items: start;
+    gap: 17px;
+    min-width: 0;
+}
+
+.applications-card,
+.details-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.applications-card {
+    padding: 18px 0 12px;
+}
+
+.details-card {
+    padding: 19px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 18px 16px;
+}
+
+.card-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   6. APPLICATION TABLE
+   ========================================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.page-content table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.page-content thead {
+    background: #f7faf8;
+}
+
+.page-content th {
+    padding: 12px 15px;
+    color: var(--muted);
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.page-content td {
+    padding: 13px 15px;
+    color: var(--text);
+    font-size: 12px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.page-content tbody tr {
+    transition: background 0.15s ease;
+    cursor: pointer;
+}
+
+.page-content tbody tr:hover {
+    background: #f8fbf9;
+}
+
+.page-content tbody tr.selected {
+    background: #f0f8f2;
+}
+
+
+/* =========================================================
+   7. APPLICANT INFORMATION
+   ========================================================= */
+
+.applicant-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.applicant-cell img {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.applicant-cell strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.applicant-cell small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    color: #496c55;
+    background: #eef5ef;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.role-badge.farmer {
+    color: #19713a;
+    background: #e7f5eb;
+}
+
+.role-badge.buyer {
+    color: #3478bd;
+    background: #edf5ff;
+}
+
+.role-badge.wholesaler {
+    color: #986817;
+    background: #fff5df;
+}
+
+.role-badge.vet-expert {
+    color: #7653a6;
+    background: #f3edfb;
+}
+
+.role-badge.logistics {
+    color: #b35d28;
+    background: #fff1e8;
+}
+
+.doc-count {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   8. STATUS BADGES
+   ========================================================= */
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-pill.pending {
+    color: #a36a0b;
+    background: #fff5df;
+}
+
+.status-pill.approved {
+    color: #19713a;
+    background: #e7f5eb;
+}
+
+.status-pill.rejected {
+    color: #c63845;
+    background: #fff0f0;
+}
+
+
+/* =========================================================
+   9. TABLE ACTION BUTTON
+   ========================================================= */
+
+.view-btn {
+    padding: 7px 11px;
+    color: var(--green);
+    background: var(--green-light);
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.view-btn:hover {
+    color: var(--white);
+    background: var(--green);
+}
+
+
+/* =========================================================
+   10. EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state .empty-icon {
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.empty-state h4 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   11. PAGINATION
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 17px 0;
+}
+
+.pagination p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pagination button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   12. DETAILS PANEL
+   ========================================================= */
+
+.details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.details-heading button {
+    width: 28px;
+    height: 28px;
+    color: var(--muted);
+    background: #f3f6f4;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.details-content {
+    padding-top: 16px;
+}
+
+
+/* =========================================================
+   13. APPLICANT PROFILE
+   ========================================================= */
+
+.applicant-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+.applicant-profile .profile-avatar {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    background: var(--green-light);
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.applicant-profile h4 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.applicant-profile p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   14. DETAIL TABS
+   ========================================================= */
+
+.detail-tabs {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab-button {
+    position: relative;
+    padding: 11px 2px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    color: var(--green);
+}
+
+.tab-button.active::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--green);
+    border-radius: 2px;
+}
+
+.tab-content {
+    display: none;
+    padding-top: 15px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+/* =========================================================
+   15. DOCUMENT PREVIEW
+   ========================================================= */
+
+.document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background: #f8faf8;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.document-item a {
+    display: block;
+    flex-shrink: 0;
+}
+
+.document-item img {
+    width: 65px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.document-item span {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.document-placeholder {
+    padding: 20px;
+    color: var(--muted);
+    background: #f8faf8;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   16. APPLICANT INFORMATION
+   ========================================================= */
+
+.information-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-item span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.info-item strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   17. CURRENT APPLICATION STATUS
+   ========================================================= */
+
+.current-status {
+    margin-top: 16px;
+}
+
+.status-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.status-banner.pending {
+    color: #94620d;
+    background: #fff7e7;
+}
+
+.status-banner.approved {
+    color: #19713a;
+    background: #eaf6ed;
+}
+
+.status-banner.rejected {
+    color: #bd3541;
+    background: #fff0f0;
+}
+
+
+/* =========================================================
+   18. REVIEW SECTION
+   ========================================================= */
+
+.review-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.review-section h4 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.decision-options {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.decision-options button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.decision-options .approve-option {
+    color: var(--green);
+}
+
+.decision-options .reject-option {
+    color: var(--red);
+}
+
+.rejection-field {
+    display: none;
+    margin-bottom: 12px;
+}
+
+.rejection-field.visible {
+    display: block;
+}
+
+.rejection-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rejection-field textarea {
+    width: 100%;
+    min-height: 75px;
+    padding: 10px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.rejection-field textarea:focus {
+    border-color: var(--green);
+}
+
+.decision-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.decision-actions button {
+    flex: 1;
+    min-height: 38px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.decision-actions .btn-approve {
+    color: var(--white);
+    background: var(--green);
+}
+
+.decision-actions .btn-approve:hover {
+    background: var(--green-dark);
+}
+
+.decision-actions .btn-reject {
+    color: var(--white);
+    background: var(--red);
+}
+
+.decision-actions .btn-reject:hover {
+    background: #bd2937;
+}
+
+.decision-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   19. DEMO NOTICE
+   ========================================================= */
+
+.demo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 11px;
+    color: #876018;
+    background: #fff8e9;
+    border: 1px solid #f3e6c7;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   20. TOAST NOTIFICATION
+   ========================================================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 40px);
+    padding: 13px 18px;
+    color: var(--white);
+    background: #24392b;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   21. UTILITY AND ACCESSIBILITY
+   ========================================================= */
+
+.page-content .hidden {
+    display: none !important;
+}
+
+.page-content button:focus-visible,
+.page-content input:focus-visible,
+.page-content select:focus-visible,
+.page-content textarea:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   22. RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1250px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.9fr);
+    }
+
+    .page-content .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .details-card {
+        display: none;
+        width: 100%;
+    }
+
+    .details-card.mobile-open {
+        display: block;
+    }
+
+    .filter-bar {
+        align-items: stretch;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+}
+
+
+/* =========================================================
+   23. RESPONSIVE — MOBILE
+   Shared sidebar and topbar are controlled by dashboard.css
+   ========================================================= */
+
+@media (max-width: 650px) {
+    .page-content {
+        padding: 15px 12px 25px;
+        gap: 13px;
+    }
+
+    .page-banner {
+        padding: 16px;
+    }
+
+    .banner-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 21px;
+    }
+
+    .page-banner h2 {
+        font-size: 17px;
+    }
+
+    .page-banner p {
+        font-size: 11px;
+    }
+
+    .page-content .stats-grid {
+        gap: 10px;
+    }
+
+    .page-content .stat-card {
+        padding: 14px;
+    }
+
+    .page-content .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .filter-bar {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .filter-bar select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .filter-bar button {
+        flex: 1;
+    }
+
+    .applications-card {
+        padding-top: 14px;
+    }
+
+    .details-card {
+        padding: 15px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .toast {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .page-content .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .decision-options,
+    .decision-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* Secure KYC document preview button */
+.document-preview-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 7px 12px;
+    border: 1px solid #15963f;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #157a3c;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.document-preview-btn:hover:not(:disabled) {
+    background: #e8f5ec;
+}
+
+.document-preview-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,0 +1,220 @@
+
+{% extends "base.html" %}
+
+{% block title %}KISAN | Admin Dashboard{% endblock %}
+
+
+{% block content %}
+
+<!-- OVERVIEW PAGE -->
+<section class="page-section" id="overviewPage">
+
+    <!-- WELCOME SECTION -->
+    <div class="welcome-section">
+
+        <div>
+            <p class="eyebrow">KISAN ADMINISTRATION</p>
+
+            <h1>Welcome back, Admin! 👋</h1>
+
+            <p>
+                Here is what's happening with KISAN verification today.
+            </p>
+        </div>
+
+        <button class="primary-button" id="reviewPendingBtn">
+            Review Pending Applications →
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Applications</span>
+                <div class="stat-icon green-icon">▤</div>
+            </div>
+
+            <h2 id="totalCount">0</h2>
+
+            <p>All submitted applications</p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Pending Review</span>
+                <div class="stat-icon orange-icon">◷</div>
+            </div>
+
+            <h2 id="pendingCount">0</h2>
+
+            <p>Awaiting verification</p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Approved</span>
+                <div class="stat-icon green-icon">✓</div>
+            </div>
+
+            <h2 id="approvedCount">0</h2>
+
+            <p>Successfully verified</p>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Rejected</span>
+                <div class="stat-icon red-icon">✕</div>
+            </div>
+
+            <h2 id="rejectedCount">0</h2>
+
+            <p>Applications not approved</p>
+        </div>
+
+    </div>
+
+
+    <!-- ANALYTICS -->
+    <div class="analytics-grid">
+
+        <!-- APPLICATIONS BY ROLE -->
+        <div class="content-card role-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Applications by User Role</h3>
+                    <p>Distribution of KYC applications</p>
+                </div>
+            </div>
+
+            <div id="roleAnalytics" class="role-analytics"></div>
+
+        </div>
+
+
+        <!-- VERIFICATION SUMMARY -->
+        <div class="content-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Verification Summary</h3>
+                    <p>Current application status</p>
+                </div>
+            </div>
+
+
+            <div class="summary-list">
+
+                <div class="summary-row">
+                    <span>
+                        <i class="status-dot pending-dot"></i>
+                        Pending
+                    </span>
+
+                    <strong id="summaryPending">0</strong>
+                </div>
+
+
+                <div class="summary-row">
+                    <span>
+                        <i class="status-dot approved-dot"></i>
+                        Approved
+                    </span>
+
+                    <strong id="summaryApproved">0</strong>
+                </div>
+
+
+                <div class="summary-row">
+                    <span>
+                        <i class="status-dot rejected-dot"></i>
+                        Rejected
+                    </span>
+
+                    <strong id="summaryRejected">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="summary-note">
+                <span>✓</span>
+
+                <p>
+                    Keep reviewing pending applications to maintain
+                    a smooth verification process.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT APPLICATIONS -->
+    <div class="content-card table-card">
+
+        <div class="card-heading">
+
+            <div>
+                <h3>Recent KYC Applications</h3>
+
+                <p>Latest user verification requests</p>
+            </div>
+
+            <button class="text-button" id="viewAllBtn">
+                View all →
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>APPLICANT</th>
+                        <th>USER ROLE</th>
+                        <th>SUBMITTED</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTableBody">
+
+                    <!-- Populated by dashboard.js -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+    defer>
+</script>
+
+{% endblock %}
+

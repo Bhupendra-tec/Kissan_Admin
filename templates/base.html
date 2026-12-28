@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}KISAN Administration{% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Shared dashboard stylesheet -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+    <!-- Page-specific CSS -->
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Permanent Sidebar -->
+        {% include 'partials/sidebar.html' %}
+
+        <!-- Main Dashboard Area -->
+        <main class="main-content">
+
+            <!-- Permanent Topbar -->
+            {% include 'partials/topbar.html' %}
+
+            <!-- Dynamic Page Content -->
+            <section class="page-content">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Shared JavaScript -->
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

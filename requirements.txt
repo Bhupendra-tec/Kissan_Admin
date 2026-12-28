@@ -1,0 +1,6 @@
+Flask
+firebase-admin
+python-dotenv
+requests
+gunicorn
+cloudinary==1.49.0

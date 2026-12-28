@@ -1,0 +1,418 @@
+
+{% extends "base.html" %}
+
+{% block title %}KISAN Administration | Users{% endblock %}
+
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="users-page">
+
+    <!-- ========================================
+         PAGE HEADING
+    ========================================= -->
+
+    <div class="users-page-heading">
+
+        <div>
+            <h2>Platform Users</h2>
+            <p>View registered users and their account information.</p>
+        </div>
+
+        <div class="users-total">
+            <span class="users-total-label">Total users</span>
+            <strong id="totalUsers">—</strong>
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         SEARCH AND FILTERS
+    ========================================= -->
+
+    <section class="users-filter-card">
+
+        <div class="users-search">
+
+            <span class="users-search-icon">⌕</span>
+
+            <input
+                type="search"
+                id="userSearch"
+                placeholder="Search by name, email or phone..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- ROLE FILTER -->
+
+        <select id="roleFilter" aria-label="Filter by role">
+
+            <option value="">All roles</option>
+            <option value="Farmer">Farmer</option>
+            <option value="Buyer">Buyer</option>
+            <option value="Wholesaler">Wholesaler</option>
+            <option value="Vet / Expert">Vet / Expert</option>
+            <option value="Logistics">Logistics</option>
+
+        </select>
+
+
+        <!-- KYC STATUS FILTER -->
+
+        <select id="statusFilter" aria-label="Filter by KYC status">
+
+            <option value="">All KYC statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+
+        </select>
+
+
+        <!-- RESET FILTERS -->
+
+        <button
+            type="button"
+            class="users-reset-btn"
+            id="resetUserFilters"
+        >
+            Reset
+        </button>
+
+    </section>
+
+
+    <!-- ========================================
+         USERS LIST AND DETAILS
+    ========================================= -->
+
+    <section class="users-workspace">
+
+
+        <!-- ====================================
+             REGISTERED USERS TABLE
+        ===================================== -->
+
+        <div class="users-list-card">
+
+            <div class="users-card-heading">
+
+                <div>
+                    <h3>Registered Users</h3>
+                    <p>All users registered on the KISAN platform</p>
+                </div>
+
+                <span
+                    class="users-result-count"
+                    id="usersResultCount"
+                >
+                    Loading users...
+                </span>
+
+            </div>
+
+
+            <!-- USERS TABLE -->
+
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Phone</th>
+                            <th>Registered</th>
+                            <th>KYC Status</th>
+                            <th></th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="usersTableBody">
+
+                        <!--
+                            Real Firestore users are rendered
+                            dynamically by users.js.
+                        -->
+
+                        <tr>
+                            <td colspan="6" class="users-loading">
+                                Loading registered users...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+
+            <div class="users-table-footer">
+
+                <span id="usersShowingText">
+                    Loading users...
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ====================================
+             USER DETAILS PANEL
+        ===================================== -->
+
+        <aside
+            class="user-details-card"
+            id="userDetailsPanel"
+        >
+
+            <!-- DETAILS HEADER -->
+
+            <div class="user-details-header">
+
+                <div class="user-details-header-icon">
+                    ♙
+                </div>
+
+                <div>
+                    <h3>User Details</h3>
+                    <p>Selected user's information</p>
+                </div>
+
+            </div>
+
+
+            <div
+                class="user-details-content"
+                id="userDetailsContent"
+            >
+
+
+                <!-- =================================
+                     EMPTY STATE
+                ================================== -->
+
+                <div
+                    class="user-details-empty"
+                    id="userDetailsEmpty"
+                >
+
+                    <div class="user-empty-icon">
+                        ♙
+                    </div>
+
+                    <h4>No user selected</h4>
+
+                    <p>
+                        Select a user from the list to view their
+                        personal and account information here.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     SELECTED USER PROFILE
+                ================================== -->
+
+                <div id="selectedUserDetails" hidden>
+
+
+                    <!-- USER PROFILE -->
+
+                    <div class="user-profile-section">
+
+                        <div
+                            class="user-profile-avatar"
+                            id="detailAvatar"
+                        >
+                            U
+                        </div>
+
+                        <h3 id="detailName">—</h3>
+
+                        <p id="detailRole">—</p>
+
+                        <span
+                            class="user-kyc-badge"
+                            id="detailKycStatus"
+                        >
+                            —
+                        </span>
+
+                    </div>
+
+
+                    <div class="user-detail-divider"></div>
+
+
+
+                    <!-- =================================
+                         PERSONAL INFORMATION
+                    ================================== -->
+
+                    <div class="user-information-section">
+
+                        <h4>Personal Information</h4>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                Email address
+                            </span>
+
+                            <strong id="detailEmail">—</strong>
+
+                        </div>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                Phone number
+                            </span>
+
+                            <strong id="detailPhone">—</strong>
+
+                        </div>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                Location
+                            </span>
+
+                            <strong id="detailLocation">—</strong>
+
+                        </div>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                Registration date
+                            </span>
+
+                            <strong id="detailRegDate">—</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="user-detail-divider"></div>
+
+
+
+                    <!-- =================================
+                         ACCOUNT INFORMATION
+                    ================================== -->
+
+                    <div class="user-information-section">
+
+                        <h4>Account Information</h4>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                User ID
+                            </span>
+
+                            <strong
+                                id="detailUid"
+                                class="user-id-value"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                Account status
+                            </span>
+
+                            <strong id="detailAccountStatus">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="user-info-row">
+
+                            <span class="user-info-label">
+                                KYC verification
+                            </span>
+
+                            <strong id="detailVerification">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+
+<!-- ========================================
+     FIRESTORE DATA + JAVASCRIPT
+========================================= -->
+
+{% block scripts %}
+
+<script>
+
+    // Real user records retrieved by routes/users.py
+    window.KISAN_USERS = {{ users | tojson }};
+
+    // Firebase retrieval error, if any
+    window.KISAN_USERS_ERROR = {{ users_error | tojson }};
+
+</script>
+
+
+<script
+    src="{{ url_for('static', filename='js/users.js') }}"
+    defer
+></script>
+
+{% endblock %}
